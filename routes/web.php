@@ -9,9 +9,9 @@ Route::get('/', function () {
 
 Route::get('/about', function (){
     return view('about', [
-        'nama' => 'bedok',
+        'nama' => 'ilham',
         'umur' => '25',
-        'alamat' => 'japan'
+        'alamat' => 'amerisa usara'
     ]);
 });
 
@@ -19,5 +19,7 @@ Route::get('/about', function (){
 Route::view('/contact','pages.contact');    
 
 //satu controller banyak method
-Route::get('/product', [ProdukController::class, 'getProduk']);
-Route::get('/product/tambah', [ProdukController::class, 'tambahProduk']);
+Route::get('/product', [ProdukController::class, 'index']); // read data menampilkan data
+
+Route::get('/product/create', [ProdukController::class, 'create']); // menampilkan halaman form data
+Route::post('/product',[ProdukController::class,'store']); // untuk mengelolah data yang telah dikirim dari halaman form data
